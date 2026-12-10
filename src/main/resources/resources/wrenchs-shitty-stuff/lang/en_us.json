@@ -1,0 +1,9 @@
+{
+  "liquidbounce.module.packetburst.description": "Sends a burst of packets to the server when you press the trigger key.",
+  "liquidbounce.module.packetburst.value.trigger.description": "Key that fires the burst.",
+  "liquidbounce.module.packetburst.value.payload.description": "Packet to send, or RandomMovement for a random mix of movement packets.",
+  "liquidbounce.module.packetburst.value.amount.description": "How many packets each press sends.",
+  "liquidbounce.module.packetburst.value.delay.description": "Milliseconds between packets, 0 sends them all at once.",
+  "liquidbounce.module.packetburst.value.radius.description": "Maximum random offset for movement packets, in blocks.",
+  "liquidbounce.module.spotifylyrics.description": "Shows the current Spotify lyric line on the HUD, read from the Windows media session."
+}

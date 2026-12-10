@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "wrenchs-shitty-stuff",
+  "version": "${version}",
+  "name": "wrench's shitty stuff for liquidbounce",
+  "description": "Wrench's questionable modules for LiquidBounce.",
+  "authors": [
+    "wrenchwater10"
+  ],
+  "contact": {
+    "homepage": "https://liquidbounce.net/",
+    "sources": "https://github.com/wrenchwater10/wrenchs-shitty-stuff-for-liquidbounce",
+    "issues": "https://github.com/wrenchwater10/wrenchs-shitty-stuff-for-liquidbounce/issues"
+  },
+  "license": "GPL-3.0-or-later",
+  "icon": "resources/wrenchs-shitty-stuff/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "liquidbounce": [
+      "wrench.wssfl.WrenchAddon"
+    ]
+  },
+  "accessWidener": "wrenchs-shitty-stuff.accesswidener",
+  "depends": {
+    "minecraft": "~${minecraft_version}",
+    "fabricloader": ">=${loader_version}",
+    "fabric-language-kotlin": ">=${fabric_kotlin_version}",
+    "liquidbounce": "*"
+  },
+  "custom": {
+    "liquidbounce": {
+      "color": "#FF5555"
+    },
+    "modmenu": {
+      "parent": "liquidbounce"
+    }
+  }
+}
