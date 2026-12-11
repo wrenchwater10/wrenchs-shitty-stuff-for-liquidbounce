@@ -156,10 +156,10 @@ Spotify Lyrics module loaded.
 | `.spotify lrclib` | Shows the usage line of its subcommand. |
 | `.spotify lrclib link` | Prints the song name and the link of the record the lyrics came from. |
 
-The link opens the record's page on [lrclib.net](https://lrclib.net), which shows the record as JSON
-with its `syncedLyrics` and `plainLyrics`. Click it in chat, or copy it from the chat, to open it in
-your browser. It reads what the Spotify Lyrics module already loaded, so it needs that module on and a
-song playing. With nothing loaded it says so instead.
+The link opens the record's page on [lrclib.net](https://lrclib.net), which shows the plain lyrics and
+the synced lyrics. Click it in chat, or copy it from the chat, to open it in your browser. It reads what
+the Spotify Lyrics module already loaded, so it needs that module on and a song playing. With nothing
+loaded it says so instead.
 
 ## Building
 

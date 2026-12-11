@@ -52,7 +52,7 @@ data class LyricsResult(
         fun error(status: String, retryAfterSeconds: Int) =
             LyricsResult(Kind.ERROR, status = status, retryAfterSeconds = retryAfterSeconds)
 
-        private const val RECORD_URL = "https://lrclib.net/api/get/"
+        private const val RECORD_URL = "https://lrclib.net/tracks/"
 
     }
 
