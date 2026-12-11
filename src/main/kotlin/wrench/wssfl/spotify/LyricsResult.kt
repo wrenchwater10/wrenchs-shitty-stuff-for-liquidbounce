@@ -9,7 +9,12 @@ data class LyricsResult(
     val plainLine: String? = null,
     val status: String = "",
     val retryAfterSeconds: Int = 0,
+    /** LRCLIB record this result came from, when it came from a record. */
+    val recordId: Long? = null,
 ) {
+
+    /** Link of the record, for `.spotify lrclib link`, or null when there is no record. */
+    val link: String? get() = recordId?.let { "$RECORD_URL$it" }
 
     enum class Kind {
         SYNCED,
@@ -31,9 +36,11 @@ data class LyricsResult(
 
     companion object {
 
-        fun synced(timed: TimedLyrics) = LyricsResult(Kind.SYNCED, timed = timed)
+        fun synced(timed: TimedLyrics, recordId: Long? = null) =
+            LyricsResult(Kind.SYNCED, timed = timed, recordId = recordId)
 
-        fun plain(line: String) = LyricsResult(Kind.PLAIN, plainLine = line, status = SpotifyStrings.PLAIN_HINT)
+        fun plain(line: String, recordId: Long? = null) =
+            LyricsResult(Kind.PLAIN, plainLine = line, status = SpotifyStrings.PLAIN_HINT, recordId = recordId)
 
         fun instrumental() = LyricsResult(Kind.INSTRUMENTAL, status = SpotifyStrings.INSTRUMENTAL)
 
@@ -44,6 +51,8 @@ data class LyricsResult(
 
         fun error(status: String, retryAfterSeconds: Int) =
             LyricsResult(Kind.ERROR, status = status, retryAfterSeconds = retryAfterSeconds)
+
+        private const val RECORD_URL = "https://lrclib.net/api/get/"
 
     }
 

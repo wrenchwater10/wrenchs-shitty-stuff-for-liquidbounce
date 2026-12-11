@@ -2,6 +2,7 @@ package wrench.wssfl
 
 import net.ccbluex.liquidbounce.features.addon.LiquidBounceAddon
 import net.ccbluex.liquidbounce.integration.theme.component.HudComponentManager
+import wrench.wssfl.commands.CommandSpotify
 import wrench.wssfl.hud.LyricsComponent
 import wrench.wssfl.hud.NowPlayingComponent
 import wrench.wssfl.modules.ModuleNowPlaying
@@ -33,6 +34,7 @@ class WrenchAddon : LiquidBounceAddon() {
         config(tree = mutableListOf(lyrics, nowPlaying))
 
         registerModules(ModulePacketBurst, ModuleSpotifyLyrics, ModuleNowPlaying)
+        registerCommand(CommandSpotify)
     }
 
     override fun onStopping() {

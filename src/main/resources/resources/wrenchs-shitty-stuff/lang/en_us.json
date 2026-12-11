@@ -5,5 +5,6 @@
   "liquidbounce.module.packetburst.value.amount.description": "How many packets each press sends.",
   "liquidbounce.module.packetburst.value.delay.description": "Milliseconds between packets, 0 sends them all at once.",
   "liquidbounce.module.packetburst.value.radius.description": "Maximum random offset for movement packets, in blocks.",
-  "liquidbounce.module.spotifylyrics.description": "Shows the current Spotify lyric line on the HUD, read from the Windows media session."
+  "liquidbounce.module.spotifylyrics.description": "Shows the current Spotify lyric line on the HUD, read from the Windows media session.",
+  "liquidbounce.command.spotify.description": "Spotify helpers: show the LRCLIB record of the lyrics that are playing."
 }

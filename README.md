@@ -98,6 +98,8 @@ network or on Spotify.
 The media reader, the LRCLIB client, the LRC parser, the shared worker and the HUD element sit in
 separate files under `spotify/` and `hud/`.
 
+Use `.spotify lrclib link` to see the LRCLIB record the shown lyrics came from.
+
 ### Now Playing
 
 Shows the Spotify song that is playing as a vertical card on the HUD, Windows only.
@@ -141,6 +143,24 @@ enabled: the lyrics HUD asks it for lyrics only, the card asks it for covers onl
 off stops the worker and its threads. Covers are decoded once per song into a texture and kept in a small
 cache; a dropped cover closes its texture.
 
+## Commands
+
+### `.spotify`
+
+Shows the LRCLIB record that the lyrics on the HUD come from. Windows only, because it reads what the
+Spotify Lyrics module loaded.
+
+| Command | What it does |
+|---|---|
+| `.spotify` | Shows the usage line. |
+| `.spotify lrclib` | Shows the usage line of its subcommand. |
+| `.spotify lrclib link` | Prints the song name and the link of the record the lyrics came from. |
+
+The link opens the record's page on [lrclib.net](https://lrclib.net), which shows the record as JSON
+with its `syncedLyrics` and `plainLyrics`. Click it in chat, or copy it from the chat, to open it in
+your browser. It reads what the Spotify Lyrics module already loaded, so it needs that module on and a
+song playing. With nothing loaded it says so instead.
+
 ## Building
 
 ```sh
@@ -162,6 +182,7 @@ first; `mavenLocal()` is already in this repository's list.
 | `src/main/kotlin/wrench/wssfl/WrenchAddon.kt` | Entry point. Registers the category and the modules. |
 | `src/main/kotlin/wrench/wssfl/WrenchCategories.kt` | The `ModuleCategory` for this add-on. |
 | `src/main/kotlin/wrench/wssfl/modules/` | The modules. |
+| `src/main/kotlin/wrench/wssfl/commands/` | The commands. |
 | `src/main/kotlin/wrench/wssfl/spotify/` | Spotify: WinRT media reader and cover reader, LRCLIB client, cover lookup, LRC parser and the shared worker. |
 | `src/main/kotlin/wrench/wssfl/hud/` | The Spotify HUD elements: the lyrics line and the Now Playing card. |
 | `src/main/resources/fabric.mod.json` | Id, name, version, entry point and dependencies. |

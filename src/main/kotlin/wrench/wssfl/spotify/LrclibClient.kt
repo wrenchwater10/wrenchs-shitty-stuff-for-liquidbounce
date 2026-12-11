@@ -37,10 +37,13 @@ object LrclibClient {
     fun fetch(track: Track): LyricsResult {
         val deadline = System.nanoTime() + DEADLINE_NANOS
         var plainFallback: String? = null
+        var plainRecordId: Long? = null
 
         when (val response = request(getUrl(track), deadline)) {
             is Response.Ok -> {
                 val body = parseObject(response.body)
+                // The record id is kept, so the player can open the record it came from.
+                val recordId = body?.long("id")
 
                 if (body?.boolean("instrumental") == true) {
                     return LyricsResult.instrumental()
@@ -50,13 +53,14 @@ object LrclibClient {
                 if (!synced.isNullOrBlank()) {
                     val timed = LrcParser.parse(synced)
                     if (!timed.isEmpty()) {
-                        return LyricsResult.synced(timed)
+                        return LyricsResult.synced(timed, recordId)
                     }
                 }
 
                 val plain = body?.string("plainLyrics")
                 if (!plain.isNullOrBlank()) {
                     plainFallback = LrcParser.firstPlainLine(plain).takeIf { it.isNotEmpty() }
+                    plainRecordId = recordId
                 }
             }
 
@@ -68,7 +72,7 @@ object LrclibClient {
 
         Thread.sleep(SEARCH_DELAY_MILLIS)
 
-        val searched = search(track, deadline) ?: plainFallback?.let { LyricsResult.plain(it) }
+        val searched = search(track, deadline) ?: plainFallback?.let { LyricsResult.plain(it, plainRecordId) }
 
         return searched ?: LyricsResult.notFound()
     }
@@ -130,7 +134,7 @@ object LrclibClient {
         val synced = best?.string("syncedLyrics") ?: return null
         val timed = LrcParser.parse(synced)
 
-        return if (timed.isEmpty()) null else LyricsResult.synced(timed)
+        return if (timed.isEmpty()) null else LyricsResult.synced(timed, best.long("id"))
     }
 
     private fun getUrl(track: Track): String {
@@ -256,6 +260,9 @@ object LrclibClient {
 
     private fun JsonObject.double(name: String): Double? =
         get(name)?.takeIf { it.isJsonPrimitive }?.asDouble
+
+    private fun JsonObject.long(name: String): Long? =
+        get(name)?.takeIf { it.isJsonPrimitive }?.asLong
 
     private const val DEFAULT_RETRY_SECONDS = 60
     private const val MIN_BODY_BYTES = 8 * 1024
