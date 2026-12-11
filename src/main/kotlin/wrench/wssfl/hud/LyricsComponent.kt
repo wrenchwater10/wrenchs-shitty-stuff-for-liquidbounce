@@ -11,6 +11,7 @@ import net.ccbluex.liquidbounce.render.withScissor
 import net.ccbluex.liquidbounce.utils.render.Alignment
 import net.minecraft.network.chat.Component
 import wrench.wssfl.modules.ModuleSpotifyLyrics
+import wrench.wssfl.spotify.LyricText
 import wrench.wssfl.spotify.LyricsResult
 import wrench.wssfl.spotify.LyricsService
 import wrench.wssfl.spotify.SpotifyStrings
@@ -204,7 +205,8 @@ class LyricsComponent : NativeHudComponent(
         val rows = ArrayList<Row>(view.lines.size)
 
         for (line in view.lines) {
-            for (part in wrap(line.text, wrapWidth, scale)) {
+            // Sanitized before wrapping, so the wrap and the box are measured on the text that is drawn.
+            for (part in wrap(LyricText.sanitize(line.text), wrapWidth, scale)) {
                 rows.add(Row(part, line.role, measure(part, scale)))
             }
         }
