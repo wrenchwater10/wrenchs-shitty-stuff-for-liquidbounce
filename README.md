@@ -76,6 +76,8 @@ How it draws:
   box. A single word wider than Max width is split by character.
 - The box is always at least as wide as its widest row, so no row is cut at the edge. It grows at once
   and eases when it shrinks, and the text is clipped while the box grows, so nothing draws outside it.
+- LRCLIB marks instrumental breaks with musical notes. The client font has no glyph for them, so they
+  are drawn as `~` instead of a question mark.
 
 | Setting | Default | Meaning |
 |---|---|---|
