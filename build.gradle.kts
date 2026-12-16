@@ -48,8 +48,8 @@ dependencies {
 
     // Raw WinRT calls for the Spotify media session reader. LiquidBounce does not ship JNA, so the
     // addon carries it as a nested jar.
-    implementation("net.java.dev.jna:jna:5.17.0")
-    include("net.java.dev.jna:jna:5.17.0")
+    implementation("net.java.dev.jna:jna:5.19.1")
+    include("net.java.dev.jna:jna:5.19.1")
 }
 
 configurations.all {
