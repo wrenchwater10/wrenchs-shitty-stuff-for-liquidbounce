@@ -1,10 +1,13 @@
 {
-  "liquidbounce.module.packetburst.description": "Sends a burst of packets to the server when you press the trigger key.",
-  "liquidbounce.module.packetburst.value.trigger.description": "Key that fires the burst.",
-  "liquidbounce.module.packetburst.value.payload.description": "Packet to send, or RandomMovement for a random mix of movement packets.",
-  "liquidbounce.module.packetburst.value.amount.description": "How many packets each press sends.",
-  "liquidbounce.module.packetburst.value.delay.description": "Milliseconds between packets, 0 sends them all at once.",
-  "liquidbounce.module.packetburst.value.radius.description": "Maximum random offset for movement packets, in blocks.",
-  "liquidbounce.module.spotifylyrics.description": "Shows the current Spotify lyric line on the HUD, read from the Windows media session.",
+  "liquidbounce.module.packetBurst.description": "Sends a burst of packets to the server when you press the trigger key.",
+  "liquidbounce.module.packetBurst.trigger.description": "Key that fires the burst.",
+  "liquidbounce.module.packetBurst.payload.description": "Packet to send, or RandomMovement for a random mix of movement packets.",
+  "liquidbounce.module.packetBurst.amount.description": "How many packets each press sends.",
+  "liquidbounce.module.packetBurst.delay.description": "Milliseconds between packets, 0 sends them all at once.",
+  "liquidbounce.module.packetBurst.radius.description": "Maximum random offset for movement packets, in blocks.",
+  "liquidbounce.module.chat.description": "Replaces the vanilla chat with a rounded box in the top left corner.",
+  "liquidbounce.module.spotifyLyrics.description": "Shows the current Spotify lyric line on the HUD, read from the Windows media session.",
+  "liquidbounce.module.nowPlaying.description": "Shows the Spotify song that is playing, with its album cover.",
+  "liquidbounce.command.copy.description": "Copies the chat lines the Chat box shows to the clipboard.",
   "liquidbounce.command.spotify.description": "Spotify helpers: show the LRCLIB record of the lyrics that are playing."
 }

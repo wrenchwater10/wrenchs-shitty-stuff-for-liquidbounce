@@ -4,7 +4,6 @@ import net.ccbluex.liquidbounce.config.types.list.Tagged
 import net.ccbluex.liquidbounce.event.events.OverlayRenderEvent
 import net.ccbluex.liquidbounce.event.handler
 import net.ccbluex.liquidbounce.integration.theme.component.components.NativeHudComponent
-import net.ccbluex.liquidbounce.render.FontManager
 import net.ccbluex.liquidbounce.render.drawRoundedRect
 import net.ccbluex.liquidbounce.render.engine.type.Color4b
 import net.ccbluex.liquidbounce.render.withScissor
@@ -102,6 +101,9 @@ class LyricsComponent : NativeHudComponent(
             return@handler
         }
 
+        // One-time: the bundled font loads off this thread and is picked up on a later frame.
+        LyricsFont.prepare()
+
         val now = System.nanoTime()
         val view = viewAt(now)
         val rows = buildRows(view)
@@ -176,7 +178,7 @@ class LyricsComponent : NativeHudComponent(
         val scale = renderScale()
         val fraction = (view.progress / view.lineDuration).coerceIn(0.0, 1.0).toFloat()
         val filled = fraction * totalWidth - prefixWidth
-        val rowWidth = FontManager.FONT_RENDERER.getStringWidth(Component.literal(text), scale)
+        val rowWidth = LyricsFont.renderer.getStringWidth(Component.literal(text), scale)
         val clipRight = x + filled.coerceIn(0f, rowWidth)
 
         if (clipRight <= x) {
@@ -184,7 +186,7 @@ class LyricsComponent : NativeHudComponent(
         }
 
         event.context.withScissor(x, y, clipRight, y + step) {
-            FontManager.FONT_RENDERER.draw(event.context, Component.literal(text), x, y, accentColor, false, scale)
+            LyricsFont.renderer.draw(event.context, Component.literal(text), x, y, accentColor, false, scale)
         }
     }
 
@@ -193,7 +195,7 @@ class LyricsComponent : NativeHudComponent(
             return
         }
 
-        FontManager.FONT_RENDERER.draw(event.context, Component.literal(text), x, y, color, false, renderScale())
+        LyricsFont.renderer.draw(event.context, Component.literal(text), x, y, color, false, renderScale())
     }
 
     /**
@@ -205,8 +207,11 @@ class LyricsComponent : NativeHudComponent(
         val rows = ArrayList<Row>(view.lines.size)
 
         for (line in view.lines) {
-            // Sanitized before wrapping, so the wrap and the box are measured on the text that is drawn.
-            for (part in wrap(LyricText.sanitize(line.text), wrapWidth, scale)) {
+            // Keeps `♪` when the bundled font draws it. The other notes are replaced before
+            // wrapping, so the wrap and the box are measured on the text that is drawn.
+            val text = LyricText.sanitize(line.text, keepDrawnNote = LyricsFont.ready)
+
+            for (part in wrap(text, wrapWidth, scale)) {
                 rows.add(Row(part, line.role, measure(part, scale)))
             }
         }
@@ -299,7 +304,7 @@ class LyricsComponent : NativeHudComponent(
     }
 
     private fun measure(text: String, scale: Float): Float =
-        FontManager.FONT_RENDERER.getStringWidth(Component.literal(text), scale)
+        LyricsFont.renderer.getStringWidth(Component.literal(text), scale)
 
     /**
      * Works out the lines to draw and restarts the line animation when the song or the line changes,
@@ -440,12 +445,12 @@ class LyricsComponent : NativeHudComponent(
      * [textScale] is relative to Minecraft's own text size, so 1 draws text as tall as chat text.
      */
     private fun renderScale(): Float {
-        val fit = FontManager.FONT_RENDERER.scaleToVanillaFont
+        val fit = LyricsFont.renderer.scaleToVanillaFont
 
         return if (fit.isFinite() && fit > 0f) textScale * fit else textScale * DEFAULT_VANILLA_FIT
     }
 
-    private fun lineHeight(): Float = FontManager.FONT_RENDERER.height * renderScale() + LINE_SPACING
+    private fun lineHeight(): Float = LyricsFont.renderer.height * renderScale() + LINE_SPACING
 
     private fun ellipsize(text: String, width: Float): String {
         if (text.isEmpty()) {
